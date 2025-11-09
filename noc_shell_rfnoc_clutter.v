@@ -239,9 +239,9 @@ module noc_shell_rfnoc_clutter #(
     .ITEM_W              (64),
     .NIPC                (1),
     .SYNC_CLKS           (1),
-    .CONTEXT_FIFO_SIZE   ($clog2(2)),
+    .CONTEXT_FIFO_SIZE   ($clog2(128)),  // 🔥 FIX: Increased from 2 to 128 (context during 4096-sample fill)
     .PAYLOAD_FIFO_SIZE   ($clog2(4096)),  // Increased from 1024 to prevent overflow
-    .CONTEXT_PREFETCH_EN (1)
+    .CONTEXT_PREFETCH_EN (0)  // 🔥 DISABLE prefetch - może powodować desynchronizację
   ) chdr_to_axis_pyld_ctxt_in_in (
     .axis_chdr_clk         (rfnoc_chdr_clk),
     .axis_chdr_rst         (rfnoc_chdr_rst),
@@ -276,10 +276,10 @@ module noc_shell_rfnoc_clutter #(
     .ITEM_W              (64),
     .NIPC                (1),
     .SYNC_CLKS           (1),
-    .CONTEXT_FIFO_SIZE   ($clog2(2)),
+    .CONTEXT_FIFO_SIZE   ($clog2(128)),  // 🔥 FIX: Increased from 2 to 128 (context during 4096-sample fill)
     .PAYLOAD_FIFO_SIZE   ($clog2(4096)),  // Increased from 1024 to prevent overflow
     .MTU                 (MTU),
-    .CONTEXT_PREFETCH_EN (1)
+    .CONTEXT_PREFETCH_EN (0)  // 🔥 DISABLE prefetch - może powodować desynchronizację
   ) axis_pyld_ctxt_to_chdr_out_out (
     .axis_chdr_clk         (rfnoc_chdr_clk),
     .axis_chdr_rst         (rfnoc_chdr_rst),
